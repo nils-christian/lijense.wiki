@@ -60,7 +60,7 @@ To verify the fingerprint, you can use the method _KeyUtil.isFingerprintValid(Pu
 
 _liJense_ uses currently [SHA-512 with RSA](https://docs.oracle.com/javase/7/docs/technotes/guides/security/StandardNames.html#Signature) for the signature of the license. Currently this cannot be changed via the API. Please visit the [JavaDocs](https://static.javadoc.io/de.rhocas.lijense/lijense/1.0.0/de/rhocas/lijense/license/LicenseUtil.html) for more detailed information on the methods of _LicenseUtil_.
 
-# Creating Licenses
+## Creating Licenses
 
 In order to create a license with _liJense_, you use an instance of _ModifiableLicense_, which is simply a _Properties_ object with some additional methods. You can add arbitrary key/value pairs here. Some common use cases are:
 * The edition (e.g., enterprise edition)
@@ -80,3 +80,11 @@ Various _setValue_ methods in _ModifiableLicense_ allow you to set values for ea
 This _ModifiableLicense_ can now be turned into a license by using either _LicenseUtil.createLicenseFile(ModifiableLicense, PrivateKey)_ or _LicenseUtil.saveLicenseFile(ModifiableLicense, PrivateKey, File)_. The first method creates an array containing the binary data. The second method saves the license directly on the file system.
 
     LicenseUtil.saveLicenseFile( license, privateKey, new File( "license.dat" ) );
+
+## Loading Licenses
+
+The _LicenseUtil_ class provides three methods to load a license: From the file system (useful for external license files), from an input stream (useful for licenes in the classpath) and from an array containing bytes (useful for licenses loaded from the database). Each of these methods get the license, the public key to verify the license and an optional fingerprint for the public key. It is recommended to always provide this fingerprint in production environment.
+
+    UnmodifiableLicense license = LicenseUtil.loadLicenseFile( publicKey, new File( "license.dat" ), Optional.of( FINGERPRINT ) );
+
+Each of the three methods return an instance of _UnmodifiableLicense_. It is the counterpart of the _ModifiableLicense_, as it contains all key/value pairs from the license, but cannot be modified via the API.
