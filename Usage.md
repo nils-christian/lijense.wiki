@@ -28,4 +28,4 @@ In order to load keys, _liJense_ provides three methods for the private and the 
     PrivateKey privateKey = KeyUtil.loadPrivateKeyFromFile( new File( "key.private" ) );
     PublicKey publicKey = KeyUtil.loadPublicKeyFromArray( binaryPublicKey );
 
-Visit the JavaDocs for more detailed information on the methods.
+Visit the [JavaDocs](https://static.javadoc.io/de.rhocas.lijense/lijense/1.0.0/de/rhocas/lijense/key/KeyUtil.html) for more detailed information on the methods.
