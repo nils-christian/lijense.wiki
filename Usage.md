@@ -14,6 +14,8 @@ Generating a new pair of private and public keys is quite easy. You can use _Key
 
 If you want to generate the keys yourself (for instance, if you want to use an own random generator), you can do so and still use them with _liJense_, as long as the resulting keys are 4096 Bit RSA keys.
 
+> **Important!** Never ever pass the **private** key on or publish it. You use the private key only to sign the licenses. Your application or library, on the other hand, contains only the **public** key in order to verify the license.
+
 ## Saving and Loading Keys
 
 The _KeyUtil_ class provides various methods to store and retrieve keys. In order to save a private or public key to a file, you can use _KeyUtil.saveKeyToFile(Key,File)_. 
