@@ -22,3 +22,10 @@ The _KeyUtil_ class provides various methods to store and retrieve keys. In orde
 If you want to store the keys in a database, you might want to consider to use the _getEncoded()_ methods of the keys instead.
 
     byte[] binaryPrivateKey = privateKey.getEncoded();
+
+In order to load keys, _liJense_ provides three methods for the private and the public key respectively. Keys can be loaded from a file, an input stream (useful if the public key is within your JAR file) or from an array containing binary data (useful if the key is loaded from a database blob).
+
+    PrivateKey privateKey = KeyUtil.loadPrivateKeyFromFile( new File( "key.private" ) );
+    PublicKey publicKey = KeyUtil.loadPublicKeyFromArray( binaryPublicKey );
+
+Visit the JavaDocs for more detailed information on the methods.
