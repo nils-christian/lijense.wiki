@@ -66,7 +66,7 @@ In order to create a license with _liJense_, you use an instance of _ModifiableL
 * Limitations (e.g., maximal number of HTTP connections)
 * Expiration date
 
-Various _setValue_ methods in __ModifiableLicense_ allow you to set values for each primitive datatype. Additionally, there is the _setExpirationDate(Date)_ method to set the expiration date of the license. If left empty, the license never expires.
+Various _setValue_ methods in _ModifiableLicense_ allow you to set values for each primitive datatype. Additionally, there is the _setExpirationDate(Date)_ method to set the expiration date of the license. If left empty, the license never expires.
 
     ModifiableLicense license = new ModifiableLicense( );
     license.setValue( "edition", "Enterprise Edition" );
