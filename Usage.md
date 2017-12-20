@@ -34,7 +34,7 @@ In order to load keys, _liJense_ provides three methods for the private and the 
 
 ## Calculating and Verifying Fingerprints
 
-When you ship your application or library with the public key to verify a given license, you should also check the fingerprint of the public key. This makes sure that the public key cannot simply be exchanged from your JAR file. The methods _KeyUtil.calculateFingerprint(PublicKey)_ and _KeyUtil.calculateFingerprint(byte[])_ allow you to calculate the fingerprint of the public key, which is currently the SHA-512 hash of the key.
+When you ship your application or library with the public key to verify a given license, you should also check the fingerprint of the public key. This makes sure that the public key cannot simply be exchanged from your JAR file. The methods _KeyUtil.calculateFingerprint(PublicKey)_ and _KeyUtil.calculateFingerprint(byte[])_ allow you to calculate the fingerprint of the public key, which is currently the [SHA-512](https://docs.oracle.com/javase/7/docs/technotes/guides/security/StandardNames.html#MessageDigest) hash of the key.
 
     byte[] fingerprint = KeyUtil.calculateFingerprint( publicKey );
 
