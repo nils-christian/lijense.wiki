@@ -1,3 +1,5 @@
+Additional to this Wiki entry, please consult also the project's [JavaDoc](https://static.javadoc.io/de.rhocas.lijense/lijense/1.0.0/de/rhocas/lijense).
+
 # Keys
 
 _liJense_ uses currently RSA keys with the size of 4096 bit. Neither the key algorithm nor the key size can currently be changed via the API.
