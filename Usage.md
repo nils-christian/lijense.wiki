@@ -1,4 +1,4 @@
-Additional to this Wiki entry, please consult also the project's [JavaDoc](https://static.javadoc.io/de.rhocas.lijense/lijense/1.0.0/de/rhocas/lijense).
+Additional to this Wiki entry, please consult also the project's [JavaDoc](https://static.javadoc.io/de.rhocas.lijense/lijense).
 
 # Keys
 
