@@ -57,3 +57,20 @@ To verify the fingerprint, you can use the method _KeyUtil.isFingerprintValid(Pu
 # Licenses
 
 _liJense_ uses currently [SHA-512 with RSA](https://docs.oracle.com/javase/7/docs/technotes/guides/security/StandardNames.html#Signature) for the signature of the license. Currently this cannot be changed via the API. Please visit the [JavaDocs](https://static.javadoc.io/de.rhocas.lijense/lijense/1.0.0/de/rhocas/lijense/license/LicenseUtil.html) for more detailed information on the methods of _LicenseUtil_.
+
+# Creating Licenses
+
+In order to create a license with _liJense_, you use an instance of _ModifiableLicense_, which is simply a _Properties_ object with some additional methods. You can add arbitrary key/value pairs here. Some common use cases are:
+* The edition (e.g., enterprise edition)
+* Active features and modules (e.g., LDAP)
+* Limitations (e.g., maximal number of HTTP connections)
+* Expiration date
+
+Various _setValue_ methods in __ModifiableLicense_ allow you to set values for each primitive datatype. Additionally, there is the _setExpirationDate(Date)_ method to set the expiration date of the license. If left empty, the license never expires.
+
+    ModifiableLicense license = new ModifiableLicense( );
+    license.setValue( "edition", "Enterprise Edition" );
+    license.setValue( "createdAt", new Date( ) );
+    license.setValue( "feature.ldap.active", true );
+    license.setValue( "feature.http.maxConnections", 100 );
+    license.setExpirationDate( expirationDate );
