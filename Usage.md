@@ -74,3 +74,7 @@ Various _setValue_ methods in _ModifiableLicense_ allow you to set values for ea
     license.setValue( "feature.ldap.active", true );
     license.setValue( "feature.http.maxConnections", 100 );
     license.setExpirationDate( expirationDate );
+
+This _ModifiableLicense_ can now be turned into a license by using either _LicenseUtil.createLicenseFile(ModifiableLicense, PrivateKey)_ or _LicenseUtil.saveLicenseFile(ModifiableLicense, PrivateKey, File)_. The first method creates an array containing the binary data. The second method saves the license directly on the file system.
+
+    LicenseUtil.saveLicenseFile( license, privateKey, new File( "license.dat" ) );
