@@ -87,4 +87,13 @@ The _LicenseUtil_ class provides three methods to load a license: From the file 
 
     UnmodifiableLicense license = LicenseUtil.loadLicenseFile( publicKey, new File( "license.dat" ), Optional.of( FINGERPRINT ) );
 
-Each of the three methods return an instance of _UnmodifiableLicense_. It is the counterpart of the _ModifiableLicense_, as it contains all key/value pairs from the license, but cannot be modified via the API.
+Each of the three methods return an instance of _UnmodifiableLicense_. It is the counterpart of the _ModifiableLicense_, as it contains all key/value pairs from the license, but cannot be modified via the API. The _UnmodifiableLicense_ provides various methods to retrieve and parse the values, as well as a method to check whether a license is already expired.
+
+    System.out.println( "Edition: " + license.getValue( "edition" ) );
+    System.out.println( "Created at: " + license.getValueAsDate( "createdAt", null ) );
+    System.out.println( "Feature 'LDAP' active: " + license.isFeatureActive( "feature.ldap.active" ) );
+    System.out.println( "Max. HTTP connections: " + license.getValueAsInt( "feature.http.maxConnections", 0 ) );
+
+    if ( license.isExpired( ) ) {
+        ...
+    }
