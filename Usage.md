@@ -30,3 +30,28 @@ In order to load keys, _liJense_ provides three methods for the private and the 
     PrivateKey privateKey = KeyUtil.loadPrivateKeyFromFile( new File( "key.private" ) );
     PublicKey publicKey = KeyUtil.loadPublicKeyFromArray( binaryPublicKey );
 
+## Calculating and Verifying Fingerprints
+
+When you ship your application or library with the public key to verify a given license, you should also check the fingerprint of the public key. This makes sure that the public key cannot simply be exchanged from your JAR file. The methods _KeyUtil.calculateFingerprint(PublicKey)_ and _KeyUtil.calculateFingerprint(byte[])_ allow you to calculate the fingerprint of the public key, which is currently the SHA-512 hash of the key.
+
+    byte[] fingerprint = KeyUtil.calculateFingerprint( publicKey );
+
+To verify the fingerprint, you can use the method _KeyUtil.isFingerprintValid(PublicKey, byte[])_. However, you can also use the fingerprint when loading a license to verify the fingerprint implicitly. It is recommended to store the fingerprint directly in a constant expression in the Java code.
+
+    private static final byte[] FINGERPRINT = new byte[] { //
+				-96, -95, 56, -80, 0, -5, 49, -82, //
+				-34, 44, -112, -20, -110, -38, 21, 28, //
+				72, 88, 96, 37, -24, 48, -122, 34, //
+				-12, 46, -109, 40, -4, -46, 105, -49, //
+				117, 59, 30, 124, 4, -67, -107, -90, //
+				-62, 115, 110, -102, 127, -126, 119, 78, //
+				-75, 46, 30, 101, -53, -49, 59, 71, //
+				-97, 54, -58, -38, 31, 102, 58, -122 };
+
+    ...
+
+    if ( KeyUtil.isFingerprintValid( publicKey, FINGERPRINT ) ) {
+        ...
+    }
+
+
