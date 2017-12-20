@@ -2,7 +2,7 @@ Additional to this Wiki entry, please consult also the project's [JavaDoc](https
 
 # Keys
 
-_liJense_ uses currently RSA keys with the size of 4096 bit. Neither the key algorithm nor the key size can currently be changed via the API.
+_liJense_ uses currently RSA keys with the size of 4096 bit. Neither the key algorithm nor the key size can currently be changed via the API. Please visit the [JavaDocs](https://static.javadoc.io/de.rhocas.lijense/lijense/1.0.0/de/rhocas/lijense/key/KeyUtil.html) for more detailed information on the methods of _KeyUtil_.
 
 ## Generating New Keys
 
@@ -30,4 +30,3 @@ In order to load keys, _liJense_ provides three methods for the private and the 
     PrivateKey privateKey = KeyUtil.loadPrivateKeyFromFile( new File( "key.private" ) );
     PublicKey publicKey = KeyUtil.loadPublicKeyFromArray( binaryPublicKey );
 
-Visit the [JavaDocs](https://static.javadoc.io/de.rhocas.lijense/lijense/1.0.0/de/rhocas/lijense/key/KeyUtil.html) for more detailed information on the methods.
