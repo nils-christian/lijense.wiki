@@ -18,7 +18,7 @@ If you want to generate the keys yourself (for instance, if you want to use an o
 
 ## Saving and Loading Keys
 
-The _KeyUtil_ class provides various methods to store and retrieve keys. In order to save a private or public key to a file, you can use _KeyUtil.saveKeyToFile(Key,File)_. 
+The _KeyUtil_ class provides various methods to store and retrieve keys. In order to save a private or public key to a file, you can use _KeyUtil.saveKeyToFile(Key,File)_. The keys are saved in Base64 encoding.
 
     KeyUtil.saveKeyToFile( privateKey, new File( "key.private" ) );
     KeyUtil.saveKeyToFile( publicKey, new File( "key.public" ) );
@@ -27,7 +27,7 @@ If you want to store the keys in a database, you might want to consider to use t
 
     byte[] binaryPrivateKey = privateKey.getEncoded();
 
-In order to load keys, _liJense_ provides three methods for the private and the public key respectively. Keys can be loaded from a file, an input stream (useful if the public key is within your JAR file) or from an array containing binary data (useful if the key is loaded from a database blob).
+In order to load keys, _liJense_ provides three methods for the private and the public key respectively. Keys can be loaded from a file, an input stream (useful if the public key is within your JAR file) or from an array containing binary data (useful if the key is loaded from a database blob). Keep in mind that the first two methods expect the data to be Base64 encoded. The last method expect the key in binary format as provided by the _getEncoded_ method.
 
     PrivateKey privateKey = KeyUtil.loadPrivateKeyFromFile( new File( "key.private" ) );
     PublicKey publicKey = KeyUtil.loadPublicKeyFromArray( binaryPublicKey );
@@ -77,13 +77,13 @@ Various _setValue_ methods in _ModifiableLicense_ allow you to set values for ea
     license.setValue( "feature.http.maxConnections", 100 );
     license.setExpirationDate( expirationDate );
 
-This _ModifiableLicense_ can now be turned into a license by using either _LicenseUtil.createLicenseFile(ModifiableLicense, PrivateKey)_ or _LicenseUtil.saveLicenseFile(ModifiableLicense, PrivateKey, File)_. The first method creates an array containing the binary data. The second method saves the license directly on the file system.
+This _ModifiableLicense_ can now be turned into a license by using either _LicenseUtil.createLicenseFile(ModifiableLicense, PrivateKey)_ or _LicenseUtil.saveLicenseFile(ModifiableLicense, PrivateKey, File)_. The first method creates a String containing the license data. The second method saves the license directly on the file system. Both methods use Base64 encoding so that the license file can easily be transfered using a mail.
 
     LicenseUtil.saveLicenseFile( license, privateKey, new File( "license.dat" ) );
 
 ## Loading Licenses
 
-The _LicenseUtil_ class provides three methods to load a license: From the file system (useful for external license files), from an input stream (useful for licenes in the classpath) and from an array containing bytes (useful for licenses loaded from the database). Each of these methods get the license, the public key to verify the license and an optional fingerprint for the public key. It is recommended to always provide this fingerprint in production environment.
+The _LicenseUtil_ class provides three methods to load a license: From the file system (useful for external license files), from an input stream (useful for licenes in the classpath) and from a Base64 encoded string (useful for licenses loaded from the database). Each of these methods get the license, the public key to verify the license and an optional fingerprint for the public key. It is recommended to always provide this fingerprint in production environment.
 
     UnmodifiableLicense license = LicenseUtil.loadLicenseFile( publicKey, new File( "license.dat" ), Optional.of( FINGERPRINT ) );
 
