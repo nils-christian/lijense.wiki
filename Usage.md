@@ -1,6 +1,6 @@
 Additional to this Wiki entry, please consult also the project's [JavaDoc](https://www.javadoc.io/doc/de.rhocas.lijense/lijense).
 
-# General approach
+# General Approach
 
 The general approach of _liJense_ is as following. Initially, you are creating a new key pair, consisting of a private and a public key. You use the _liJense_ API to prepare a license file, containing the active features etc. The license file is signed by _liJense_ with the private key. Your application or library, which you want to protected with the license, contains the public key. This application or library uses the _liJense_ API to load a given license file and checks the validity with the public key.
 
