@@ -5,7 +5,7 @@ In order to use the library, simply add the following dependency to your Maven _
 	<dependency>
 		<groupId>de.rhocas.lijense</groupId>
 		<artifactId>lijense</artifactId>
-		<version>1.0.0</version>
+		<version>2.0.0</version>
 	</dependency>
 
 If you are not using Maven as build tool, you can also download the JAR file directly from [Maven Central](http://repo1.maven.org/maven2/de/rhocas/lijense/lijense/). 
