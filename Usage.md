@@ -1,5 +1,9 @@
 Additional to this Wiki entry, please consult also the project's [JavaDoc](https://www.javadoc.io/doc/de.rhocas.lijense/lijense).
 
+# General approach
+
+The general approach of _liJense_ is as following. Initially, you are creating a new key pair, consisting of a private and a public key. You use the _liJense_ API to prepare a license file, containing the active features etc. The license file is signed by _liJense_ with the private key. Your application or library, which you want to protected with the license, contains the public key. This application or library uses the _liJense_ API to load a given license file and checks the validity with the public key.
+
 # Keys
 
 _liJense_ uses currently [RSA](https://docs.oracle.com/javase/7/docs/technotes/guides/security/StandardNames.html#KeyPairGenerator) keys with the size of 4096 bit. Neither the key algorithm nor the key size can currently be changed via the API. Please visit the [JavaDocs](https://static.javadoc.io/de.rhocas.lijense/lijense/1.0.0/de/rhocas/lijense/key/KeyUtil.html) for more detailed information on the methods of _KeyUtil_.
