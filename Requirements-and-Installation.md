@@ -1,4 +1,4 @@
-_liJense_ requires Java Runtime Environment 8 or higher to be used. Please contact me, if you have the need to use the library in older JRE versions. I tested _liJense_ with JREs from Oracle and OpenJDK. Further JREs might work, but have not been tested explicitly.
+_liJense_ requires Java Runtime Environment 8 or higher to be used. Please contact me, if you have the need to use the library in older JRE versions. I tested _liJense_ with JREs from Oracle, OpenJDK, and IBM. Further JREs might work, but have not been tested explicitly.
 
 In order to use the library, simply add the following dependency to your Maven _pom.xml_.
 
