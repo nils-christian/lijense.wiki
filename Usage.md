@@ -6,7 +6,7 @@ The general approach of _liJense_ is as following. Initially, you are creating a
 
 # Keys
 
-_liJense_ uses currently [RSA](https://docs.oracle.com/javase/7/docs/technotes/guides/security/StandardNames.html#KeyPairGenerator) keys with the size of 4096 bit. Neither the key algorithm nor the key size can currently be changed via the API. Please visit the [JavaDocs](https://static.javadoc.io/de.rhocas.lijense/lijense/1.0.0/de/rhocas/lijense/key/KeyUtil.html) for more detailed information on the methods of _KeyUtil_.
+_liJense_ uses currently [RSA](https://docs.oracle.com/javase/7/docs/technotes/guides/security/StandardNames.html#KeyPairGenerator) keys with the size of 4096 bit. Neither the key algorithm nor the key size can currently be changed via the API. Please visit the [JavaDocs](https://static.javadoc.io/de.rhocas.lijense/lijense/2.0.0/de/rhocas/lijense/key/KeyUtil.html) for more detailed information on the methods of _KeyUtil_.
 
 ## Generating New Keys
 
@@ -74,7 +74,7 @@ if ( KeyUtil.isFingerprintValid( publicKey, FINGERPRINT ) ) {
 
 # Licenses
 
-_liJense_ uses currently [SHA-512 with RSA](https://docs.oracle.com/javase/7/docs/technotes/guides/security/StandardNames.html#Signature) for the signature of the license. Currently this cannot be changed via the API. Please visit the [JavaDocs](https://static.javadoc.io/de.rhocas.lijense/lijense/1.0.0/de/rhocas/lijense/license/LicenseUtil.html) for more detailed information on the methods of _LicenseUtil_.
+_liJense_ uses currently [SHA-512 with RSA](https://docs.oracle.com/javase/7/docs/technotes/guides/security/StandardNames.html#Signature) for the signature of the license. Currently this cannot be changed via the API. Please visit the [JavaDocs](https://static.javadoc.io/de.rhocas.lijense/lijense/2.0.0/de/rhocas/lijense/license/LicenseUtil.html) for more detailed information on the methods of _LicenseUtil_.
 
 ## Creating Licenses
 
