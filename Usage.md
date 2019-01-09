@@ -74,7 +74,7 @@ if ( KeyUtil.isFingerprintValid( publicKey, FINGERPRINT ) ) {
 
 # Licenses
 
-_liJense_ uses currently [SHA-512 with RSA](https://docs.oracle.com/javase/7/docs/technotes/guides/security/StandardNames.html#Signature) for the signature of the license. Currently this cannot be changed via the API. Please visit the [JavaDocs](https://www.javadoc.io/page/de.rhocas.lijense/lijense/latest/de/rhocas/lijense/key/LicenseUtil.html) for more detailed information on the methods of _LicenseUtil_.
+_liJense_ uses currently [SHA-512 with RSA](https://docs.oracle.com/javase/7/docs/technotes/guides/security/StandardNames.html#Signature) for the signature of the license. Currently this cannot be changed via the API. Please visit the [JavaDocs](https://www.javadoc.io/page/de.rhocas.lijense/lijense/latest/de/rhocas/lijense/license/LicenseUtil.html) for more detailed information on the methods of _LicenseUtil_.
 
 ## Creating Licenses
 
